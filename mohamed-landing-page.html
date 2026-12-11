@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohamed — Aspiring Frontend Developer</title>
+  <meta name="description" content="I'm passionate about building beautiful, responsive and user-friendly websites with HTML, CSS and JavaScript." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy: #070d24;
+      --white: #f8fafc;
+      --muted: #aab4cf;
+      --purple: #a970ff;
+      --blue: #3ea8ff;
+      --gradient: linear-gradient(100deg, var(--purple), var(--blue));
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Manrope", system-ui, sans-serif;
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5rem 1.5rem;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    /* Background: faint grid + two soft glows */
+    .hero__grid,
+    .hero__glow {
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hero__grid {
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, black 20%, transparent 75%);
+    }
+
+    .hero__glow {
+      border-radius: 50%;
+      filter: blur(120px);
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+
+    .hero__glow--purple {
+      width: 36rem; height: 36rem;
+      top: -10rem; left: calc(50% - 27rem);
+      background: rgba(169, 112, 255, 0.28);
+    }
+
+    .hero__glow--blue {
+      width: 40rem; height: 40rem;
+      bottom: -12rem; left: calc(50% - 8rem);
+      background: rgba(62, 168, 255, 0.22);
+      animation-delay: -7s;
+    }
+
+    /* Content */
+    .hero__content {
+      width: 100%;
+      max-width: 56rem;
+      text-align: center;
+    }
+
+    .hero__content > * {
+      animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .hero__content > *:nth-child(2) { animation-delay: 80ms; }
+    .hero__content > *:nth-child(3) { animation-delay: 160ms; }
+    .hero__content > *:nth-child(4) { animation-delay: 240ms; }
+    .hero__content > *:nth-child(5) { animation-delay: 320ms; }
+
+    .hero__eyebrow {
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero__name {
+      margin-top: 1.25rem;
+      font-family: "Sora", system-ui, sans-serif;
+      font-size: clamp(3rem, 11vw, 6rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero__subtitle {
+      margin-top: 1.75rem;
+      font-family: "Sora", system-ui, sans-serif;
+      font-size: clamp(1.125rem, 2.6vw, 1.5rem);
+      font-weight: 600;
+    }
+
+    .hero__divider {
+      margin: 0 0.75rem;
+      color: var(--purple);
+    }
+
+    .hero__intro {
+      max-width: 42rem;
+      margin: 1.5rem auto 0;
+      font-size: clamp(1rem, 1.6vw, 1.125rem);
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    /* Button */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 2.5rem;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 999px;
+      background: var(--gradient);
+      color: var(--white);
+      font-family: "Sora", system-ui, sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 12px 40px -10px rgba(169, 112, 255, 0.65);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn svg { transition: transform 0.3s ease; }
+
+    .btn:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 18px 55px -8px rgba(62, 168, 255, 0.75);
+    }
+
+    .btn:hover svg { transform: translateX(4px); }
+
+    .btn:active { transform: translateY(0) scale(1); }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    /* Animations */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes drift {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to   { transform: translate3d(4%, -6%, 0) scale(1.12); }
+    }
+
+    /* Mobile */
+    @media (max-width: 640px) {
+      .hero__divider { display: none; }
+      .hero__subtitle span:last-child { display: block; }
+    }
+
+    /* Respect visitors who prefer less motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="hero">
+    <div class="hero__grid" aria-hidden="true"></div>
+    <div class="hero__glow hero__glow--purple" aria-hidden="true"></div>
+    <div class="hero__glow hero__glow--blue" aria-hidden="true"></div>
+
+    <section class="hero__content">
+      <p class="hero__eyebrow">Hello, I'm</p>
+
+      <h1 class="hero__name">Mohamed</h1>
+
+      <p class="hero__subtitle">
+        <span>Aspiring Frontend Developer</span>
+        <span class="hero__divider" aria-hidden="true">|</span>
+        <span>HTML, CSS &amp; JavaScript</span>
+      </p>
+
+      <p class="hero__intro">
+        I'm passionate about building beautiful, responsive and user-friendly websites.
+        My goal is to become a skilled Frontend Developer and create amazing digital experiences.
+      </p>
+
+      <!-- Replace # with the link to your projects -->
+      <a class="btn" href="#">
+        View My Projects
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
+    </section>
+  </main>
+</body>
+</html>
